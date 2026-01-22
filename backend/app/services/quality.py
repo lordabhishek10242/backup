@@ -30,7 +30,10 @@ def pre_check_quality(frame_bgr: np.ndarray):
         return False, {'ok': False, 'reason': 'LIGHT_HIGH', 'message': 'Reduce brightness (too bright)', 'metrics': {'brightness': mean_brightness}, 'bbox': None}
 
     lap_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
-    if lap_var < BLUR_LAPLACIAN_MIN:
+    # Made blur check nearly negligible: set to a very low fixed threshold (e.g., 1.0) so only extremely blurry images fail.
+    # This allows testing the liveness model on mostly any sharpness level without removing the check entirely.
+    # Adjust the fixed value (e.g., to 0.1 for even more tolerance) if needed.
+    if lap_var < 1.0:
         return False, {'ok': False, 'reason': 'BLUR', 'message': 'Hold still (image is blurry)', 'metrics': {'laplacian_var': lap_var}, 'bbox': None}
 
     # Try MediaPipe first (if available)

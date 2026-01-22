@@ -1,27 +1,43 @@
-import React, {useState} from 'react'
+import React, { useState } from 'react'
 import { Box } from '@mui/material'
 
-export default function UploadArea(){
-  const [uploading, setUploading] = useState(false)
-  const [progress, setProgress] = useState(0)
+export default function UploadArea({ onUpload, disabled }) {
+  const [active, setActive] = useState(false)
+  const inputRef = React.useRef(null)
 
-  function startUpload(){
-    setUploading(true); setProgress(0)
-    const timer = setInterval(()=>{
-      setProgress(p=>{
-        if(p>=100){ clearInterval(timer); setUploading(false); return 100 }
-        return p+7
-      })
-    },120)
+  function handleFile(e) {
+    const file = e.target.files[0]
+    if (file && onUpload) onUpload(file)
+  }
+
+  function onDragOver(e) { e.preventDefault(); setActive(true) }
+  function onDragLeave(e) { e.preventDefault(); setActive(false) }
+  function onDrop(e) {
+    e.preventDefault(); setActive(false)
+    const file = e.dataTransfer.files[0]
+    if (file && onUpload) onUpload(file)
   }
 
   return (
     <Box>
-      <div className="upload-area">
+      <div
+        className={`upload-area ${active ? 'active' : ''}`}
+        onDragOver={onDragOver}
+        onDragLeave={onDragLeave}
+        onDrop={onDrop}
+        onClick={() => !disabled && inputRef.current.click()}
+        style={{ cursor: disabled ? 'default' : 'pointer', opacity: disabled ? 0.6 : 1 }}
+      >
+        <input
+          type="file"
+          hidden
+          ref={inputRef}
+          accept="image/*"
+          onChange={handleFile}
+        />
         <div className="upload-graphic">⬆</div>
-        <div className="upload-text">Drop ID photo here or click to browse</div>
-        <button className="upload-btn" onClick={startUpload}>{uploading ? 'Uploading...' : 'Upload Document'}</button>
-        {uploading && <div className="progress-orbit" style={{'--p': `${progress}%`}}><div className="orbit-particle" /></div>}
+        <div className="upload-text">{disabled ? 'Uploading...' : 'Drop ID photo here or click to browse'}</div>
+        <button className="upload-btn" disabled={disabled}>{disabled ? 'Please wait...' : 'Select Document'}</button>
       </div>
     </Box>
   )

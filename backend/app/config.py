@@ -1,7 +1,7 @@
 import os
 
 # Thresholds and config
-TRUST_THRESHOLD = float(os.getenv('TRUST_THRESHOLD', 0.9))
+TRUST_THRESHOLD = float(os.getenv('TRUST_THRESHOLD', 0.05))
 BLUR_LAPLACIAN_MIN = float(os.getenv('BLUR_LAPLACIAN_MIN', 80.0))
 BRIGHTNESS_MIN = int(os.getenv('BRIGHTNESS_MIN', 50))
 BRIGHTNESS_MAX = int(os.getenv('BRIGHTNESS_MAX', 200))

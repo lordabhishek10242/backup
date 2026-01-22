@@ -4,7 +4,7 @@ from ..config import SESSION_TIMEOUT  # Unused here, but kept for future
 
 MODEL_PATH = os.path.join(os.path.dirname(__file__), '..', 'models', 'face.model.onnx')
 
-def load_model(dummy=True):
+def load_model(dummy=False):
     """
     Load the ONNX face recognition model.
     - dummy=True: Returns placeholder for testing (no onnxruntime needed).
@@ -34,7 +34,7 @@ def load_model(dummy=True):
     except Exception as e:
         raise RuntimeError(f"Failed to load model: {e}")
 
-_MODEL = load_model(dummy=True)  # Start with dummy; set False for real
+_MODEL = load_model(dummy=False)  # Start with dummy; set False for real
 
 def preprocess_to_tensor(roi):
     """

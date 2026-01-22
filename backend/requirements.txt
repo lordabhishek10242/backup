@@ -1,5 +1,6 @@
-flask
-werkzeug
+fastapi
+uvicorn
+python-multipart
 opencv-python
 mediapipe
 numpy
