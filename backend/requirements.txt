@@ -1,0 +1,7 @@
+flask
+werkzeug
+opencv-python
+mediapipe
+numpy
+scipy
+onnxruntime

@@ -1,0 +1,46 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+:root{
+	--bg:#071229;
+	--card:#0f2a44aa;
+	--glass-border: rgba(255,255,255,0.06);
+	--accent1: #6cc8ff;
+	--accent2: #7b61ff;
+}
+
+body, html, #root { height:100%; margin:0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: linear-gradient(180deg, #041025 0%, #071229 60%); }
+.gb-dark { background: radial-gradient(1200px 600px at 10% 10%, rgba(123,97,255,0.08), transparent 10%), linear-gradient(180deg,#041025 0%, #071229 100%); min-height:100vh }
+
+.glass-card { background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid var(--glass-border); backdrop-filter: blur(8px) saturate(120%); border-radius:14px; box-shadow: 0 8px 30px rgba(3,10,23,0.6) }
+.glass-card.large { height: 420px }
+
+.webcam-frame { width:100%; height:320px; border-radius:12px; overflow:hidden; position:relative; box-shadow: inset 0 0 40px rgba(107,187,255,0.04), 0 12px 40px rgba(2,8,20,0.6); border-radius:18px; border: 1px solid rgba(255,255,255,0.04); }
+.webcam-frame:before{ content:''; position:absolute; inset:0; pointer-events:none; box-shadow: 0 0 32px rgba(107,187,255,0.04) }
+
+.scan-overlay{ position:absolute; inset:0; pointer-events:none }
+.scan-line{ position:absolute; left:0; right:0; top:40%; height:2px; background: linear-gradient(90deg, transparent, rgba(120,220,255,0.6), transparent); transform: translateY(-50%); animation: scan 2.8s linear infinite }
+.scan-overlay.pulse .scan-line{ box-shadow: 0 0 18px rgba(120,220,255,0.18) }
+
+.scan-particles{ position:absolute; inset:0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.02), transparent 10%), radial-gradient(circle at 80% 70%, rgba(123,97,255,0.02), transparent 10%) }
+
+.face-box{ position:absolute; width:38%; height:48%; left:31%; top:26%; border: 2px dashed rgba(127,220,255,0.18); border-radius:8px; box-shadow: 0 6px 20px rgba(12,20,30,0.6) inset }
+
+.upload-area{ display:flex; flex-direction:column; align-items:center; gap:12px; padding:28px; border-radius:12px; border:1px dashed rgba(255,255,255,0.04); background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); }
+.upload-graphic{ font-size:34px; color:var(--accent1); width:84px; height:84px; border-radius:20px; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, rgba(108,200,255,0.08), rgba(123,97,255,0.06)); box-shadow: 0 10px 30px rgba(11,22,40,0.6) }
+.upload-text{ color:#afcbe6 }
+.upload-btn{ margin-top:8px; padding:12px 18px; border-radius:12px; border:none; background:linear-gradient(180deg,var(--accent1), var(--accent2)); color:#021029; font-weight:700; cursor:pointer; box-shadow: 0 10px 30px rgba(107,187,255,0.12); transform: translateZ(0); transition: transform .18s ease, box-shadow .18s ease }
+.upload-btn:hover{ transform: translateY(-4px); box-shadow: 0 18px 40px rgba(107,187,255,0.18) }
+
+.cta{ padding:14px 20px; border-radius:12px; border:none; background:transparent; color:#dbeafe; border:1px solid rgba(255,255,255,0.06); cursor:pointer }
+
+.progress-orbit{ position:absolute; right:18px; top:18px; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center }
+.progress-orbit .orbit-particle{ width:8px; height:8px; background:linear-gradient(90deg,var(--accent1),var(--accent2)); border-radius:50%; box-shadow:0 6px 18px rgba(107,187,255,0.25); animation: orbit 1.8s linear infinite }
+
+@keyframes orbit{ 0%{ transform: rotate(0deg) translateX(16px) rotate(0)} 100%{ transform: rotate(360deg) translateX(16px) rotate(-360deg)} }
+
+@keyframes scan{ 0%{transform: translateY(-50%) scaleX(0.2)} 50%{transform: translateY(-50%) scaleX(1)} 100%{transform: translateY(-50%) scaleX(0.2)} }
+
+/* small responsive */
+@media(max-width:900px){ .gb-dark .container { padding-left:12px; padding-right:12px } .webcam-frame{ height:260px } }
+
