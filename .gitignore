@@ -6,8 +6,7 @@ __pycache__/
 Thumbs.db
 
 # Large model files (use Git LFS or download separately)
-*.onnx
-backend/app/models/*.onnx
+# *.onnx  <-- Handled by Git LFS now
 
 # Uploaded user files
 uploads/
